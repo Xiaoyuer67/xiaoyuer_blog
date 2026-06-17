@@ -1,0 +1,37 @@
+---
+import { type BlogSchema } from '../content/config';
+import BaseLayout from './BaseLayout.astro';
+import dayjs from 'dayjs';
+import { Image } from 'astro:assets';
+
+export interface Props extends BlogSchema {}
+
+const { title, description, pubDate, updatedDate, heroImage, badge, tags = [] } = Astro.props;
+const displayDate = dayjs(pubDate).format('YYYY-MM-DD');
+const displayUpdatedDate = updatedDate ? dayjs(updatedDate).format('YYYY-MM-DD') : undefined;
+---
+
+<BaseLayout title={`${title} | 技术手札`} description={description} image={heroImage} ogType="article" sideBarActiveItemID="blog">
+  <main class="md:flex md:justify-center">
+    <article class="jianghu-card w-full max-w-[820px] p-6 md:p-9">
+      {heroImage && <Image width={750} height={422} format="webp" src={heroImage} alt={title} class="mb-6 w-full rounded-2xl border border-base-300" />}
+
+      <div class="mb-3 flex flex-wrap items-center gap-2">
+        {badge && <span class="seal-tag">{badge}</span>}
+        {tags.map((tag) => <a href={`/blog/tag/${tag}`} class="seal-tag no-underline">{tag}</a>)}
+      </div>
+
+      <h1 class="jianghu-title my-3 text-4xl font-black leading-tight md:text-5xl">{title}</h1>
+      <p class="max-w-3xl text-lg leading-8 text-base-content/72">{description}</p>
+      <div class="mt-4 text-sm text-base-content/55">
+        发布于 <time>{displayDate}</time>
+        {displayUpdatedDate && <> · 更新于 <time>{displayUpdatedDate}</time></>}
+      </div>
+
+      <div class="divider my-6"></div>
+      <div class="prose prose-lg max-w-none">
+        <slot />
+      </div>
+    </article>
+  </main>
+</BaseLayout>

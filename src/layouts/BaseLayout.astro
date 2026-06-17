@@ -1,0 +1,41 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SideBar from '../components/SideBar.astro';
+import { ViewTransitions } from 'astro:transitions';
+
+import { SITE_TITLE, SITE_DESCRIPTION, TRANSITION_API } from '../config';
+
+const {
+  image,
+  title = SITE_TITLE,
+  description = SITE_DESCRIPTION,
+  includeSidebar = true,
+  sideBarActiveItemID,
+  ogType,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="jianghu">
+  <head>
+    <BaseHead title={title} description={description} image={image} ogType={ogType} />
+    {TRANSITION_API && <ViewTransitions />}
+  </head>
+  <body>
+    <div class="drawer lg:drawer-open min-h-screen bg-transparent text-base-content">
+      <input id="my-drawer" type="checkbox" class="drawer-toggle" />
+      <div class="drawer-content bg-transparent">
+        <Header title={SITE_TITLE} />
+        <div class="md:flex md:justify-center">
+          <main class="w-full max-w-[100vw] px-5 py-8 md:px-8 lg:max-w-[960px] lg:py-12">
+            <slot />
+          </main>
+        </div>
+        <Footer />
+      </div>
+      {includeSidebar && <SideBar sideBarActiveItemID={sideBarActiveItemID} />}
+    </div>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap');
+
+:root {
+  --color-paper: #f7f1e3;
+  --color-paper-deep: #efe3c8;
+  --color-card: #fffdf7;
+  --color-ink: #1f1a17;
+  --color-muted: #6b5e52;
+  --color-cinnabar: #9a3412;
+  --color-cinnabar-dark: #7c2d12;
+  --color-gold: #b45309;
+  --color-border: #d6c7a1;
+  --color-dark-ink: #17130f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(154, 52, 18, 0.08), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(180, 83, 9, 0.08), transparent 26%),
+    linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-deep) 100%);
+  color: var(--color-ink);
+  font-family: 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background-image:
+    linear-gradient(rgba(31, 26, 23, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(31, 26, 23, 0.04) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: linear-gradient(to bottom, #000 0%, transparent 78%);
+  z-index: 0;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+::selection {
+  background: rgba(154, 52, 18, 0.22);
+}
+
+.time-line-container>div:last-child .education__time>.education__line {
+  display: none;
+}
+
+.jianghu-title {
+  font-family: 'Noto Serif SC', ui-serif, Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+.jianghu-card,
+.scroll-card {
+  background: rgba(255, 253, 247, 0.92);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: 0 16px 48px rgba(80, 54, 28, 0.10);
+  backdrop-filter: blur(8px);
+}
+
+.jianghu-card:hover {
+  box-shadow: 0 20px 60px rgba(80, 54, 28, 0.14);
+}
+
+.seal-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(154, 52, 18, 0.45);
+  background: rgba(154, 52, 18, 0.06);
+  color: var(--color-cinnabar);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.btn-primary,
+.btn-jianghu {
+  background: var(--color-cinnabar);
+  border-color: var(--color-cinnabar);
+  color: #fffdf7;
+}
+
+.btn-primary:hover,
+.btn-jianghu:hover {
+  background: var(--color-cinnabar-dark);
+  border-color: var(--color-cinnabar-dark);
+  color: #fffdf7;
+}
+
+.btn-outline.btn-jianghu {
+  background: transparent;
+  color: var(--color-cinnabar);
+  border-color: rgba(154, 52, 18, 0.42);
+}
+
+.btn-outline.btn-jianghu:hover {
+  background: rgba(154, 52, 18, 0.08);
+  color: var(--color-cinnabar-dark);
+  border-color: var(--color-cinnabar);
+}
+
+.prose {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-cinnabar);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-gold);
+  --tw-prose-bullets: var(--color-gold);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-ink);
+  --tw-prose-quote-borders: var(--color-cinnabar);
+  --tw-prose-code: var(--color-cinnabar-dark);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: rgba(214, 199, 161, 0.8);
+}
+
+.prose h1,
+.prose h2,
+.prose h3 {
+  font-family: 'Noto Serif SC', ui-serif, Georgia, serif;
+}
+
+.prose pre {
+  background: var(--color-dark-ink);
+  border: 1px solid rgba(214, 199, 161, 0.22);
+}
+
+.prose blockquote {
+  background: rgba(255, 253, 247, 0.7);
+  border-radius: 0 12px 12px 0;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}

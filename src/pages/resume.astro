@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TimeLineElement from '../components/cv/TimeLine.astro';
+---
+
+<BaseLayout title="在线简历" description="小鱼儿的在线简历：个人简介、核心能力、项目经历和联系方式。" sideBarActiveItemID="resume">
+  <article class="jianghu-card p-6 md:p-9">
+    <span class="seal-tag">Resume</span>
+    <h1 class="jianghu-title mt-4 text-4xl font-black md:text-5xl">在线简历</h1>
+    <p class="mt-5 text-lg leading-9 text-base-content/75">
+      后端工程师 / AI Infra / 系统稳定性方向。长期关注复杂系统治理、数据链路稳定性和工程效率建设。
+    </p>
+
+    <div class="mt-8 grid gap-4 md:grid-cols-3">
+      <div class="rounded-2xl border border-base-300 bg-base-100/60 p-4">
+        <div class="font-bold text-primary">方向</div>
+        <div class="mt-2 text-base-content/70">后端工程 / AI Infra</div>
+      </div>
+      <div class="rounded-2xl border border-base-300 bg-base-100/60 p-4">
+        <div class="font-bold text-primary">关键词</div>
+        <div class="mt-2 text-base-content/70">稳定性、性能、可观测性</div>
+      </div>
+      <div class="rounded-2xl border border-base-300 bg-base-100/60 p-4">
+        <div class="font-bold text-primary">站点</div>
+        <div class="mt-2 text-base-content/70">xiaoyuer67.pages.dev</div>
+      </div>
+    </div>
+
+    <section class="mt-10">
+      <h2 class="jianghu-title mb-5 text-3xl font-black">核心能力</h2>
+      <ul class="grid gap-3 md:grid-cols-2">
+        <li class="rounded-2xl border border-base-300 bg-base-100/60 p-4">高并发服务治理与链路优化</li>
+        <li class="rounded-2xl border border-base-300 bg-base-100/60 p-4">监控告警、降级熔断与故障复盘</li>
+        <li class="rounded-2xl border border-base-300 bg-base-100/60 p-4">数据处理链路观测与质量治理</li>
+        <li class="rounded-2xl border border-base-300 bg-base-100/60 p-4">AI 应用上下文管理与工具编排</li>
+      </ul>
+    </section>
+
+    <section class="mt-10">
+      <h2 class="jianghu-title mb-5 text-3xl font-black">项目经历</h2>
+      <div class="time-line-container grid gap-1">
+        <TimeLineElement title="推荐链路稳定性优化" subtitle="核心开发 / 方案设计">
+          梳理核心链路，补齐超时、熔断、降级与监控能力，优化高频依赖调用，提升主流程稳定性和问题定位效率。
+        </TimeLineElement>
+        <TimeLineElement title="数据链路可观测性建设" subtitle="后端开发 / 工程治理">
+          围绕延迟、失败、积压和数据质量建设统一指标与告警视图，降低排障成本。
+        </TimeLineElement>
+        <TimeLineElement title="AI 应用上下文管理能力探索" subtitle="方案探索 / 原型开发">
+          探索上下文分层、工具调用追踪、结果校验与安全边界，为 AI 应用工程化沉淀基础方案。
+        </TimeLineElement>
+      </div>
+    </section>
+
+    <section id="contact" class="mt-10">
+      <h2 class="jianghu-title mb-5 text-3xl font-black">联系方式</h2>
+      <div class="rounded-2xl border border-base-300 bg-base-100/60 p-5 leading-8 text-base-content/75">
+        <p>GitHub：<a class="font-bold text-primary" href="https://github.com/Xiaoyuer67" target="_blank">github.com/Xiaoyuer67</a></p>
+        <p>邮箱：可替换为你的公开邮箱</p>
+        <p>说明：正式简历 PDF 可后续放到 <code>public/resume.pdf</code> 并在这里增加下载按钮。</p>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

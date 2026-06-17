@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HorizontalCard from '../components/HorizontalCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const projects = (await getCollection('projects')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const featuredProjects = projects.filter((project) => project.data.featured).slice(0, 3);
+const lastPosts = posts.slice(0, 3);
+
+const skills = [
+  ['后端工程', '服务治理、接口设计、任务调度、链路优化'],
+  ['系统稳定性', '超时、重试、降级、监控、告警与故障复盘'],
+  ['数据链路', '数据处理、质量观测、任务编排与排障效率'],
+  ['AI Infra', '上下文管理、工具编排、结果校验与安全边界'],
+];
+---
+
+<BaseLayout sideBarActiveItemID="home">
+  <section class="jianghu-card overflow-hidden p-7 md:p-10">
+    <div class="flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-2xl">
+        <span class="seal-tag">江湖名帖 · Personal Portfolio</span>
+        <h1 class="jianghu-title mt-5 text-5xl font-black leading-tight md:text-6xl">小鱼儿的技术行履</h1>
+        <p class="mt-4 text-2xl font-bold text-primary">后端工程师 / AI Infra / 系统稳定性方向</p>
+        <p class="mt-5 text-lg leading-9 text-base-content/75">
+          长期关注高并发服务治理、数据链路稳定性、工程效率建设与 AI 应用基础设施。
+          擅长在复杂系统中梳理边界、优化链路、提升稳定性与可维护性。
+        </p>
+        <p class="jianghu-title mt-5 text-2xl font-bold text-base-content">以工程为剑，解系统之局。</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="btn btn-jianghu" href="/projects">查看项目案卷</a>
+          <a class="btn btn-outline btn-jianghu" href="/blog/">阅读技术手札</a>
+          <a class="btn btn-ghost" href="/resume">在线简历</a>
+        </div>
+      </div>
+      <div class="mx-auto grid h-40 w-40 shrink-0 place-items-center rounded-[2rem] border-2 border-primary bg-primary text-7xl font-black text-[#fffdf7] shadow-2xl shadow-primary/20 jianghu-title md:h-52 md:w-52">
+        鱼
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-10">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <span class="seal-tag">Skills</span>
+        <h2 class="jianghu-title mt-3 text-3xl font-black">兵器谱 / 核心能力</h2>
+      </div>
+    </div>
+    <div class="grid gap-4 md:grid-cols-2">
+      {skills.map(([title, desc]) => (
+        <div class="jianghu-card p-5">
+          <h3 class="jianghu-title text-xl font-bold">{title}</h3>
+          <p class="mt-2 leading-7 text-base-content/70">{desc}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mt-12">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <span class="seal-tag">Featured Projects</span>
+        <h2 class="jianghu-title mt-3 text-3xl font-black">精选案卷</h2>
+      </div>
+      <a href="/projects" class="link-hover font-bold text-primary">全部案卷 →</a>
+    </div>
+
+    {featuredProjects.map((project) => (
+      <HorizontalCard
+        title={project.data.title}
+        img={project.data.heroImage}
+        desc={project.data.description}
+        url={`/projects/${project.slug}`}
+        target="_self"
+        badge={project.data.badge}
+        tags={project.data.tags}
+        meta={project.data.role}
+      />
+    ))}
+  </section>
+
+  <section class="mt-12">
+    <div class="mb-5 flex items-end justify-between gap-4">
+      <div>
+        <span class="seal-tag">Latest Writing</span>
+        <h2 class="jianghu-title mt-3 text-3xl font-black">近期手札</h2>
+      </div>
+      <a href="/blog/" class="link-hover font-bold text-primary">全部文章 →</a>
+    </div>
+
+    {lastPosts.map((post) => (
+      <HorizontalCard
+        title={post.data.title}
+        img={post.data.heroImage}
+        desc={post.data.description}
+        url={`/blog/${post.slug}`}
+        target="_self"
+        badge={post.data.badge}
+        tags={post.data.tags}
+      />
+    ))}
+  </section>
+</BaseLayout>

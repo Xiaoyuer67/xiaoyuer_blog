@@ -1,0 +1,21 @@
+---
+import SideBarFooter from './SideBarFooter.astro';
+import SideBarMenu from './SideBarMenu.astro';
+import { SITE_AUTHOR, SITE_TAGLINE } from '../config';
+const { sideBarActiveItemID } = Astro.props;
+---
+
+<div class="drawer-side z-40">
+  <label for="my-drawer" class="drawer-overlay"></label>
+  <aside class="flex min-h-full w-[19rem] flex-col border-r border-base-300/80 bg-base-200/90 px-4 pt-6 text-base-content backdrop-blur-xl">
+    <a href="/" class="mx-auto mb-5 block text-center no-underline transition ease-in-out hover:scale-[1.02]">
+      <div class="mx-auto grid h-28 w-28 place-items-center rounded-3xl border-2 border-primary bg-primary text-5xl font-black text-[#fffdf7] shadow-xl shadow-primary/15 jianghu-title">
+        鱼
+      </div>
+      <div class="mt-4 text-xl font-black jianghu-title">{SITE_AUTHOR}</div>
+      <p class="mt-2 px-4 text-sm leading-6 text-base-content/70">{SITE_TAGLINE}</p>
+    </a>
+    <SideBarMenu sideBarActiveItemID={sideBarActiveItemID} />
+    <SideBarFooter />
+  </aside>
+</div>

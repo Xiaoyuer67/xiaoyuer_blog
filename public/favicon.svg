@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="小鱼儿的技术行履">
+  <rect width="64" height="64" rx="14" fill="#9A3412"/>
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="none" stroke="#FFFDF7" stroke-width="2" opacity="0.88"/>
+  <text x="32" y="41" text-anchor="middle" font-size="30" font-family="serif" font-weight="700" fill="#FFFDF7">鱼</text>
+</svg>
