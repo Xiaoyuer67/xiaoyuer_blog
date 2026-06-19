@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xiaoyuer67.github.io/xiaoyuer_blog/sitemap-index.xml
