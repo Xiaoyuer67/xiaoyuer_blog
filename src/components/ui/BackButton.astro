@@ -1,0 +1,52 @@
+---
+interface Props {
+  href?: string
+  label?: string
+}
+
+const { href = '/', label = 'Index' } = Astro.props
+---
+
+<a href={href} class="back-button">
+  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <path d="M5.5 4 1.5 8m0 0 4 4m-4-4H10a2.5 2.5 0 0 0 0-5H8.5" stroke="currentColor"></path>
+  </svg>
+  <span>{label}</span>
+</a>
+
+<style>
+  .back-button {
+    position: fixed;
+    top: 5rem;
+    left: 5rem;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0;
+    color: var(--text-secondary);
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    font-weight: 460;
+    line-height: 1.25rem;
+    letter-spacing: -0.00563rem;
+    text-decoration: none;
+    transition: color 0.1s ease;
+  }
+
+  .back-button:hover {
+    color: var(--text-primary);
+  }
+
+  .back-button svg {
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 1080px) {
+    .back-button {
+      position: static;
+      width: fit-content;
+      margin-bottom: 2rem;
+    }
+  }
+</style>

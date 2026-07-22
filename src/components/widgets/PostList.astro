@@ -1,0 +1,13 @@
+---
+import type { PostListProps } from '@/types'
+import EntryList from '@/components/widgets/EntryList.astro'
+
+const { posts } = Astro.props as PostListProps
+const entries = posts.map((post) => ({
+  href: `/${post.id}/`,
+  title: post.data.title,
+  date: post.data.pubDate
+}))
+---
+
+<EntryList entries={entries} />

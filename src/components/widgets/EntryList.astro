@@ -1,0 +1,123 @@
+---
+interface Entry {
+  href: string
+  title: string
+  date: Date
+}
+
+interface Props {
+  entries: Entry[]
+}
+
+const { entries } = Astro.props
+const pad = (value: number) => String(value).padStart(2, '0')
+const rows = entries.map((entry, index) => {
+  const year = entry.date.getFullYear()
+  const previousYear = index > 0 ? entries[index - 1].date.getFullYear() : null
+
+  return {
+    ...entry,
+    year,
+    showYear: previousYear !== year,
+    shortDate: `${pad(entry.date.getDate())}/${pad(entry.date.getMonth() + 1)}`,
+    fullDate: entry.date.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    })
+  }
+})
+---
+
+<ul class="entry-list">
+  {
+    rows.map((entry) => (
+      <li class:list={{ 'year-start': entry.showYear }}>
+        <a href={entry.href}>
+          <span class="entry-year" aria-hidden="true">
+            {entry.showYear ? entry.year : ''}
+          </span>
+          <span class="entry-title">{entry.title}</span>
+          <time datetime={entry.date.toISOString()} aria-label={entry.fullDate}>
+            {entry.shortDate}
+          </time>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .entry-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    border-bottom: 1px solid var(--border);
+  }
+
+  li:last-child {
+    border-bottom: 0;
+  }
+
+  li.year-start:not(:first-child) {
+    border-top: 1px solid var(--border);
+  }
+
+  a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5.75rem minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.72rem 0;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
+  .entry-year,
+  time {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-regular);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.00563rem;
+    transition: opacity 0.14s ease;
+  }
+
+  .entry-title {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-regular);
+    letter-spacing: -0.00563rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    transition: opacity 0.14s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .entry-list:hover .entry-title,
+    .entry-list:hover time,
+    .entry-list:hover .entry-year {
+      opacity: 0.32;
+    }
+
+    .entry-list li:hover .entry-title,
+    .entry-list li:hover time,
+    .entry-list li:hover .entry-year {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    a {
+      grid-template-columns: 3rem minmax(0, 1fr) auto;
+      gap: 0.65rem;
+    }
+  }
+</style>

@@ -1,12 +1,24 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { themeConfig } from '@/config'
+import IndexLayout from '@/layouts/IndexLayout.astro'
 ---
 
-<BaseLayout title="404: 案卷未寻得" includeSidebar={false}>
-  <section class="mx-auto mt-10 max-w-xl text-center jianghu-card p-10">
-    <div class="jianghu-title text-7xl font-black text-primary">404</div>
-    <h1 class="jianghu-title mt-5 text-3xl font-black">案卷未寻得</h1>
-    <p class="mt-4 leading-7 text-base-content/70">你访问的页面可能已经迁移、改名，或仍在江湖路上。</p>
-    <a class="btn btn-jianghu mt-8" href="/">返回首页</a>
-  </section>
-</BaseLayout>
+<IndexLayout title={`404 · ${themeConfig.site.title}`} description="Page not found">
+  <main class="error-container">
+    <p>Page not found.</p>
+    <a href="/">Return home</a>
+  </main>
+</IndexLayout>
+
+<style>
+  .error-container {
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .error-container a {
+    color: var(--text-primary);
+    text-decoration-color: var(--text-tertiary);
+    text-underline-offset: 0.2em;
+  }
+</style>

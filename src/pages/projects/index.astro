@@ -1,0 +1,38 @@
+---
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import { themeConfig } from '@/config'
+---
+
+<IndexLayout title={`Projects · ${themeConfig.site.title}`} description="Public project notes by Xiaoyuer.">
+  <main class="projects-page">
+    <div class="prose introduction">
+      <h1>Projects</h1>
+      <p>This page is intentionally quiet for now.</p>
+      <p>Only real work that I can share responsibly will appear here.</p>
+    </div>
+
+    <p class="empty-state">Nothing here yet.</p>
+  </main>
+</IndexLayout>
+
+<style>
+  .projects-page {
+    display: block;
+  }
+
+  .introduction {
+    margin-bottom: 1.5rem;
+  }
+
+  .introduction h1 {
+    margin-top: 0;
+  }
+
+  .empty-state {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.72rem 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+  }
+</style>

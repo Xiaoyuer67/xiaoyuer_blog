@@ -1,43 +1,28 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry, render } from 'astro:content'
+import IndexLayout from '@/layouts/IndexLayout.astro'
+import { themeConfig } from '@/config'
+
+const entry = await getEntry('about', 'about')
+if (!entry) throw new Error('Missing about content')
+const { Content } = await render(entry)
 ---
 
-<BaseLayout title="行履 / 关于我" description="小鱼儿的个人介绍、工程观和关注方向。" sideBarActiveItemID="about">
-  <article class="jianghu-card p-6 md:p-9">
-    <span class="seal-tag">About</span>
-    <h1 class="jianghu-title mt-4 text-4xl font-black md:text-5xl">行履 / 关于我</h1>
-    <p class="mt-5 text-lg leading-9 text-base-content/75">
-      我是一名关注复杂系统建设的工程师，长期参与高并发服务、数据链路、稳定性治理和工程效率相关工作。
-      这个站点用来记录公开可分享的项目复盘、技术笔记与职业介绍。
-    </p>
+<IndexLayout
+  title={`About · ${themeConfig.site.title}`}
+  description="About Xiaoyuer, a software development engineer focused on developer tooling and product iteration."
+>
+  <main class="about-page prose">
+    <Content />
+  </main>
+</IndexLayout>
 
-    <div class="prose prose-lg mt-8 max-w-none">
-      <h2>我关注的问题</h2>
-      <ul>
-        <li>如何让系统在复杂业务中保持清晰边界</li>
-        <li>如何提升高并发链路的稳定性和可观测性</li>
-        <li>如何通过工具与平台提升团队工程效率</li>
-        <li>如何将 AI 能力稳定地接入真实业务场景</li>
-      </ul>
+<style>
+  .about-page {
+    margin-bottom: 2rem;
+  }
 
-      <h2>我的工程观</h2>
-      <blockquote>
-        好的系统不是堆叠复杂度，而是在复杂业务中保持边界清晰、链路可控、问题可定位、演进有余地。
-      </blockquote>
-
-      <h2>技术栈与方向</h2>
-      <ul>
-        <li>后端工程：服务治理、接口设计、异步任务、性能优化</li>
-        <li>系统稳定性：监控告警、降级熔断、故障复盘、容量治理</li>
-        <li>数据链路：任务编排、数据质量、链路观测、排障效率</li>
-        <li>AI Infra：上下文工程、工具调用、结果校验、安全边界</li>
-      </ul>
-
-      <h2>关于这个站点</h2>
-      <p>
-        这里的项目内容均已脱敏：不出现真实公司名称、内部系统名称、真实流量规模、敏感业务细节和未公开架构图。
-        我希望它既是一份公开作品集，也是一份持续更新的工程手札。
-      </p>
-    </div>
-  </article>
-</BaseLayout>
+  .about-page :global(h1:first-child) {
+    margin-top: 0;
+  }
+</style>

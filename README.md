@@ -1,13 +1,31 @@
-# 小鱼儿的技术行履
+# Xiaoyuer
 
-基于 [Astrofy](https://github.com/manuelernestog/astrofy) 改造的新中式武侠风个人作品集博客。
+一个以内容为中心的个人技术博客，基于 [Astro](https://astro.build/) 和开源主题 [Chiri](https://github.com/the3ash/astro-chiri) 构建。
 
-站点目标：
+## 页面
 
-- 个人介绍 / 行履
-- 脱敏项目 / 项目案卷
-- 技术文章 / 技术手札
-- 在线简历 / Resume
+- 首页：个人简介、文章列表、项目列表
+- 文章：Markdown / MDX 技术笔记
+- 项目：暂时留空的占位页面，后续仅记录真实经历
+- 关于：技术方向与工程观
+- RSS：`/rss.xml`
+- Atom：`/atom.xml`
+
+## 内容目录
+
+```text
+src/content/posts/   文章
+src/content/about/   首页简介与关于页面
+src/pages/projects/  项目占位页面
+```
+
+新增文章：
+
+```bash
+pnpm new "文章标题"
+```
+
+也可以直接在 `src/content/posts/` 新建 Markdown 文件。
 
 ## 本地开发
 
@@ -16,11 +34,7 @@ pnpm install
 pnpm dev
 ```
 
-默认本地地址：
-
-```txt
-http://localhost:4321
-```
+访问：<http://localhost:4321>
 
 ## 构建
 
@@ -29,47 +43,23 @@ pnpm build
 pnpm preview
 ```
 
-构建产物位于：
+构建产物位于 `dist/`。
 
-```txt
-dist/
-```
+## Cloudflare Pages
 
-## Cloudflare Pages 部署
-
-推荐配置：
-
-```txt
+```text
 Framework preset: Astro
 Build command: pnpm build
 Build output directory: dist
-Node.js version: 20 或 22
+Node.js version: 22
 ```
 
-免费公网地址建议使用：
+站点地址配置在 `src/config.ts`。
 
-```txt
-https://xiaoyuer67.pages.dev
-```
+## 内容脱敏
 
-## 内容目录
+公开内容中避免出现真实公司名称、内部系统名称、真实流量规模、敏感业务数据、未公开架构图和内部接口信息。
 
-```txt
-src/content/projects/  项目案卷
-src/content/blog/      技术手札
-src/pages/about.astro  关于我
-src/pages/resume.astro 在线简历
-```
+## License
 
-## 脱敏原则
-
-项目内容请避免出现：
-
-- 真实公司名称
-- 内部系统名称
-- 真实流量规模
-- 敏感业务数据
-- 未公开架构图
-- 内部接口、表名、任务名
-
-建议使用「某内容业务」「某核心链路」「某数据处理任务」等泛化描述。
+代码基于 Chiri 修改并遵循 MIT License。主题版权归原作者及贡献者所有。

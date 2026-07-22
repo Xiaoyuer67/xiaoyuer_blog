@@ -1,0 +1,46 @@
+---
+import { getEntry } from 'astro:content'
+import { render } from 'astro:content'
+
+const aboutEntry = await getEntry('about', 'intro')
+// Check if there is actual content (excluding comments)
+const hasContent = aboutEntry?.body ? aboutEntry.body.replace(/<!--[\s\S]*?-->/g, '').trim().length > 0 : false
+const { Content } = hasContent && aboutEntry ? await render(aboutEntry) : { Content: null }
+---
+
+{
+  hasContent && Content && (
+    <div class="about prose">
+      <Content />
+    </div>
+  )
+}
+
+<style>
+  .about:not(:empty) {
+    margin-bottom: 3rem;
+  }
+
+  .about :global(p) {
+    margin: 1rem 0;
+    font-size: 0.875rem;
+    font-weight: 460;
+    line-height: 1.25rem;
+    letter-spacing: -0.00563rem;
+  }
+
+  .about :global(p:first-child) {
+    margin-top: 0;
+  }
+
+  .about :global(strong) {
+    font-weight: 500;
+  }
+
+  .about :global(em) {
+    font-size: 0.9375rem;
+    font-weight: 430;
+    letter-spacing: 0.01rem;
+    font-variation-settings: 'opsz' 10;
+  }
+</style>
